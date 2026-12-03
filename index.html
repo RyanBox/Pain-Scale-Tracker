@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#34483a"><meta name="description" content="A private, on-device pain scale tracker.">
+  <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+  <title>Pain Scale Tracker</title>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="leaf">✳</span><div><strong>Pain Scale Tracker</strong><small>Your private daily check-in</small></div></div><button id="lockBtn" class="quiet hidden">Lock</button></header>
+  <main id="app" class="shell">
+    <section id="setupScreen" class="panel auth hidden">
+      <p class="eyebrow">FIRST-TIME SETUP</p><h1>A quiet place to check in.</h1>
+      <p>Your records are encrypted on this device. Choose a four-digit PIN, then save the recovery key the app creates for you.</p>
+      <label>Choose a four-digit PIN<input id="newPin" inputmode="numeric" autocomplete="new-password" maxlength="4" pattern="[0-9]{4}" type="password" placeholder="••••"></label>
+      <label>Confirm your PIN<input id="confirmPin" inputmode="numeric" autocomplete="new-password" maxlength="4" type="password" placeholder="••••"></label>
+      <button id="createVault" class="primary">Create my private tracker</button><p id="setupError" class="error"></p>
+    </section>
+    <section id="recoveryScreen" class="panel auth hidden"><p class="eyebrow">SAVE THIS BEFORE CONTINUING</p><h1>Your recovery key</h1><p>This key can unlock your tracker if you forget your PIN. It is shown only during setup. Save it in a password manager or write it down and keep it somewhere private.</p><code id="recoveryValue" class="recovery"></code><button id="copyRecovery" class="secondary">Copy recovery key</button><label class="checkline"><input type="checkbox" id="savedRecovery"> I have saved my recovery key somewhere safe.</label><button id="continueAfterRecovery" class="primary" disabled>Continue to tracker</button></section>
+    <section id="unlockScreen" class="panel auth hidden"><p class="eyebrow">WELCOME BACK</p><h1>Unlock your tracker</h1><p>Enter your four-digit PIN. Your records stay on this device.</p><label>Four-digit PIN<input id="pinInput" inputmode="numeric" autocomplete="current-password" maxlength="4" type="password" placeholder="••••"></label><button id="unlockBtn" class="primary">Unlock</button><button id="useRecovery" class="textbutton">Use recovery key instead</button><p id="unlockError" class="error"></p></section>
+    <section id="recoveryUnlockScreen" class="panel auth hidden"><p class="eyebrow">ACCOUNT RECOVERY</p><h1>Use your recovery key</h1><label>Recovery key<textarea id="recoveryInput" rows="3" autocapitalize="none" spellcheck="false" placeholder="Paste your saved recovery key"></textarea></label><label>Choose a new four-digit PIN<input id="resetPin" inputmode="numeric" maxlength="4" type="password" placeholder="••••"></label><button id="recoverBtn" class="primary">Recover and set new PIN</button><button id="backToPin" class="textbutton">Back to PIN</button><p id="recoveryError" class="error"></p></section>
+    <section id="trackerScreen" class="hidden">
+      <div class="welcome"><p class="eyebrow">YOUR DAILY CHECK-IN</p><h1>How are you feeling today?</h1><p>Every entry counts—even a zero-pain day.</p></div>
+      <nav class="tabs" aria-label="Tracker sections"><button class="tab active" data-tab="checkin">Check-in</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="trends">Trends</button><button class="tab" data-tab="backup">Backup</button></nav>
+      <section id="checkinTab" class="tabpage">
+        <form id="entryForm" class="panel">
+          <div class="fieldrow"><label>Date<input id="entryDate" type="date" required></label><label class="score">Pain level <output id="scoreOutput">0 / 10</output><input id="painScore" type="range" min="0" max="10" value="0"></label></div>
+          <div class="sectionhead"><h2>Where do you feel pain?</h2><span>Choose any that apply</span></div>
+          <div id="locations" class="choicegrid"></div>
+          <div class="sectionhead"><h2>Other symptoms</h2><span>Optional</span></div><div id="symptoms" class="choicegrid"></div>
+          <label>Other symptoms or changes<textarea id="otherSymptoms" rows="2" placeholder="Anything else you've noticed?"></textarea></label>
+          <div class="fieldrow"><label>Mood<select id="mood"><option value="">Not recorded</option><option>Good</option><option>Okay</option><option>Low</option><option>Anxious</option></select></label><label>Energy<select id="energy"><option value="">Not recorded</option><option>High</option><option>Moderate</option><option>Low</option></select></label></div>
+          <label>Sleep<select id="sleep"><option value="">Not recorded</option><option>Good</option><option>Fair</option><option>Poor</option></select></label>
+          <label>Notes<textarea id="notes" rows="3" placeholder="Anything you'd like to remember?"></textarea></label>
+          <button class="primary" type="submit">Save check-in</button><p id="saveMessage" class="success" role="status"></p>
+        </form>
+      </section>
+      <section id="historyTab" class="tabpage hidden"><div class="panel"><div class="sectionhead"><h2>Check-in history</h2><span id="entryCount">0 entries</span></div><div id="historyList" class="historylist"><p class="muted">Your saved check-ins will appear here.</p></div></div></section>
+      <section id="trendsTab" class="tabpage hidden"><div class="panel"><h2>Your pain trend</h2><p class="muted">A simple view of your recorded pain scores.</p><div id="trendChart" class="chart"></div><div id="stats" class="stats"></div></div></section>
+      <section id="backupTab" class="tabpage hidden"><div class="panel"><h2>Backup & privacy</h2><p>Your tracker does not send records to a server. Export a backup regularly so you have a copy if this browser’s data is cleared.</p><button id="exportBtn" class="primary">Export encrypted backup</button><label class="filelabel">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label><p id="backupMessage" class="muted"></p><div class="notice"><strong>A note about security</strong><p>A four-digit PIN is convenient, but it is not strong protection against someone who can copy your encrypted app data and try PINs offline. Keep your iPhone passcode and iOS updated, and store your recovery key privately. Clearing Safari website data can erase the app’s local records.</p></div><button id="changePinBtn" class="secondary">Change PIN</button></div></section>
+    </section>
+  </main>
+  <footer>Private by design · Stored on this device</footer>
+  <script src="app.js"></script>
+</body></html>
